@@ -57,7 +57,7 @@
 
 <header>
   <h1>amazon-data-diagnosis · 技能内容展示</h1>
-  <div class="meta">版本 V1.1（三层 + 两主轴） · 2026-12-01 · 浅色看板 ·
+  <div class="meta">版本 V1.2 · 2026-12-01 · 默认 HTML 报告 ·
     独立仓库 <a href="https://github.com/xl1996002/amazon-data-diagnosis" target="_blank">xl1996002/amazon-data-diagnosis</a></div>
 </header>
 
@@ -76,7 +76,7 @@
 <div class="concl">
   <h2>结论先行</h2>
   <ul>
-    <li>技能已定版 <b>V1.1</b>，核心是「只出诊断、不写文案、不做广告」，与 <code>amazon-ops-v4</code> 分工明确。</li>
+    <li><b>V1.2</b> 的现状诊断默认交付单页 HTML，包含诊断正文、季节性分析和取数证据。</li>
     <li>能力由两层扩为三层：①立项闸门（P1 未落地）②现状诊断（默认）③运营复盘（独立触发）；新增财务主轴（FBM 全口径）。</li>
     <li>季节性从 12 个月扩到「多年同期对比」：<code>keyword_trend</code> 实测可取约 68 个月（2021-03 起），今年 vs 往年同期增长比例由脚本复算。</li>
     <li>16 个技能文件 + README + 本展示页已推入独立仓库并逐字节核对通过。<span class="warn">仓库当前为 Public，含内部运营口径，需手动改 Private。</span></li>
@@ -97,7 +97,7 @@
   <table>
     <tr><th>层</th><th>触发</th><th>状态</th><th>产出</th></tr>
     <tr><td>① 立项闸门</td><td>新 SPU / 测款立项前</td><td><span class="pill p1">P1 未落地</span></td><td>GO / NO-GO + 风险清单（11 维降级、Top100 分位阈值）</td></tr>
-    <tr><td>② 现状诊断</td><td>任一 ASIN 按需</td><td><span class="pill yes">默认五步</span></td><td>0.2 数据摘要 + 五维诊断 + 季节性 + 校验报告</td></tr>
+    <tr><td>② 现状诊断</td><td>任一 ASIN 按需</td><td><span class="pill yes">默认五步</span></td><td>单页 HTML，包含 0.2 数据摘要、五维诊断、季节性与取数证据</td></tr>
     <tr><td>③ 运营复盘</td><td>在售品周/月</td><td><span class="pill yes">独立触发</span></td><td>月度快照 + 环比同比 + 每单净利</td></tr>
   </table>
   <div class="note"><b>两主轴</b>：现状主轴（十步取数 → 0.2 摘要 → 五维 → 季节性，横轴）+ 财务主轴（售价 → 逐项成本 → 每单净利 → 测款利润，纵轴）。三点已拍板：复盘独立触发 · 财务成本链手工填 · 分位基准取 Top100。</div>
@@ -119,6 +119,7 @@
   <h2><span class="bar"></span>四、输出范围与目录</h2>
   <table>
     <tr><th>内容</th><th>默认</th><th>文件</th></tr>
+    <tr><td>单页 HTML 诊断报告</td><td><span class="ok">首选交付</span></td><td><code>{主题}_数据诊断_{日期}.html</code></td></tr>
     <tr><td>Sorftime 数据摘要（0.2 固定格式）+ 五维诊断</td><td><span class="ok">✅</span></td><td><code>{主题}_数据诊断_{日期}.md</code></td></tr>
     <tr><td>12 个月季节性系数表</td><td><span class="ok">✅</span></td><td><code>{主题}_季节性系数_{日期}.md</code></td></tr>
     <tr><td>多年季节性与年度增长对比</td><td>有多年数据时</td><td><code>{主题}_多年季节性_{日期}.md</code></td></tr>
@@ -130,12 +131,13 @@
 </div>
 
 <div class="card" id="s5">
-  <h2><span class="bar"></span>五、五条脚本与自测结果</h2>
+  <h2><span class="bar"></span>五、脚本与自测结果</h2>
   <table>
     <tr><th>脚本</th><th>作用</th><th>自测结果（2026-12-01 实跑）</th></tr>
     <tr><td><code>seasonality_index.py</code></td><td>最近 12 个完整月系数</td><td class="ok">12 行、峰值 1.0，1 位小数</td></tr>
     <tr><td><code>seasonality_multiyear.py</code></td><td>多年覆盖 + 同期增长对比 + 多年系数</td><td class="ok">逐年覆盖、今年 vs 往年同期窗口 1–6（自测数据）</td></tr>
     <tr><td><code>check_diagnosis.py</code></td><td>现状诊断闸门</td><td class="ok">RESULT: PASS (0 ERROR / 0 WARN)</td></tr>
+    <tr><td><code>render_diagnosis_html.py</code></td><td>将诊断与季节性明细合成单页 HTML</td><td class="ok">自测样例可生成报告，含取数证据和多年对比</td></tr>
     <tr><td><code>finance_calc.py</code></td><td>每单净利 / 测款利润（海运 / 空运）</td><td class="ok">海运净利 £25.64、净利率 46.6%</td></tr>
     <tr><td><code>check_recap.py</code></td><td>运营复盘层闸门</td><td class="ok">RESULT: PASS (0 ERROR / 0 WARN)</td></tr>
   </table>
@@ -155,15 +157,15 @@
 </div>
 
 <div class="card" id="s7">
-  <h2><span class="bar"></span>七、GitHub 文件清单（16 + README + 本展示页）</h2>
+  <h2><span class="bar"></span>七、GitHub 文件清单</h2>
   <table>
     <tr><th>目录</th><th>文件</th></tr>
-    <tr><td>根目录</td><td><code>SKILL.md</code>（入口，V1.1）· <code>INSTALL.md</code>（安装与自测）· <code>README.md</code>（仓库说明）· <code>SKILL_OVERVIEW.html</code>（本展示页）</td></tr>
-    <tr><td>scripts/（5）</td><td><code>seasonality_index.py</code> · <code>seasonality_multiyear.py</code> · <code>check_diagnosis.py</code> · <code>finance_calc.py</code> · <code>check_recap.py</code></td></tr>
+    <tr><td>根目录</td><td><code>SKILL.md</code>（入口，V1.2）· <code>INSTALL.md</code>（安装与自测）· <code>README.md</code>（仓库说明）· <code>SKILL_OVERVIEW.html</code>（本展示页）</td></tr>
+    <tr><td>scripts/（6）</td><td><code>seasonality_index.py</code> · <code>seasonality_multiyear.py</code> · <code>check_diagnosis.py</code> · <code>render_diagnosis_html.py</code> · <code>finance_calc.py</code> · <code>check_recap.py</code></td></tr>
     <tr><td>references/（4）</td><td><code>01-sorftime-10steps.md</code> · <code>02-field-notes.md</code> · <code>03-recap-fields.md</code> · <code>04-finance-model.md</code></td></tr>
-    <tr><td>assets/（5）</td><td><code>selftest-sorftime.json</code> · <code>selftest-multiyear.json</code> · <code>selftest-diagnosis.json</code> · <code>selftest-finance.json</code> · <code>selftest-recap.json</code></td></tr>
+    <tr><td>assets/（7）</td><td><code>diagnosis-report.html</code> · <code>selftest-diagnosis.md</code> · <code>selftest-sorftime.json</code> · <code>selftest-multiyear.json</code> · <code>selftest-diagnosis.json</code> · <code>selftest-finance.json</code> · <code>selftest-recap.json</code></td></tr>
   </table>
-  <div class="note">16 个文件逐字节比对通过（含 02-field-notes.md 的 CRLF 换行），<code>check_diagnosis.py.bak_20261201</code> 未入库。零第三方依赖，仅 Python 标准库。</div>
+  <div class="note">生成报告使用 Python 标准库和随库模板。HTML 可离线用浏览器打开。</div>
 </div>
 
 <div class="card" id="s8">

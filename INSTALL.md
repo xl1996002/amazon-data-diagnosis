@@ -1,4 +1,4 @@
-# amazon-data-diagnosis 安装说明（V1.1）
+# amazon-data-diagnosis 安装说明（V1.2）
 
 ## 安装
 
@@ -17,9 +17,12 @@ C:\Users\wangyu.wang\.workbuddy\skills\amazon-data-diagnosis\
 │   ├── seasonality_index.py        Sorftime 12 个月系数（零依赖）
 │   ├── seasonality_multiyear.py    多年季节性 + 年度增长对比（零依赖）
 │   ├── check_diagnosis.py          现状诊断报告闸门（零依赖）
+│   ├── render_diagnosis_html.py    单页 HTML 诊断报告（零依赖）
 │   ├── finance_calc.py             每单净利 / 测款利润计算（零依赖）
 │   └── check_recap.py              运营复盘层闸门（零依赖）
 └── assets/
+    ├── diagnosis-report.html      HTML 报告模板
+    ├── selftest-diagnosis.md       HTML 自测用诊断正文
     ├── selftest-sorftime.json      系数脚本自测输入
     ├── selftest-multiyear.json     多年季节性自测输入
     ├── selftest-diagnosis.json     诊断闸门自测输入
@@ -35,7 +38,7 @@ C:\Users\wangyu.wang\.workbuddy\skills\amazon-data-diagnosis\
 
 **同期口径**：最新年通常不完整（2026 只有 1–10 月），必须只比今年覆盖的月份；首年常从 3 月起，也只算实际月份。禁止全年比半年。
 
-## 自测（装完先跑这五条）
+## 自测
 
 ```bash
 cd C:/Users/wangyu.wang/.workbuddy/skills/amazon-data-diagnosis
@@ -47,6 +50,8 @@ python3 scripts/check_recap.py assets/selftest-recap.json
 ```
 
 期望：系数表 12 行、峰值 1.0；多年脚本输出逐年覆盖 + 今年 vs 往年同期对比 + 多年系数（自测数据 2026 只到 6 月，同期窗口应为 1–6）；诊断闸门与复盘闸门均 `RESULT: PASS (0 ERROR / 0 WARN)`；财务计算输出每单净利(海运) £25.64、净利率 46.6%。
+
+按 [README 自测](README.md#自测) 生成 HTML 并在浏览器查看诊断正文、季节性和证据。
 
 ## 三层定位
 
@@ -64,7 +69,7 @@ python3 scripts/check_recap.py assets/selftest-recap.json
 | 取数 | Sorftime 十步（同源） | Sorftime 十步（同源） |
 | 季节性 | Sorftime 12 月 + 多年同期增长对比（68 个月实测） | Sorftime 12 月 |
 | 复盘 | 月度快照 + 环比同比 + 每单净利 | 无 |
-| 输出 | 诊断 MD/JSON + 系数 MD + 复盘 MD/JSON + 校验报告 | 诊断 + 文案 + 提示词 + HTML |
+| 输出 | 默认诊断 HTML，附诊断 MD/JSON、季节性明细与校验报告。复盘按需触发。 | 诊断 + 文案 + 提示词 + HTML |
 | 闸门 | `check_diagnosis.py` + `check_recap.py` | `check_all.py` 三道 + 场景闸门 |
 
 需要写页面时，把诊断结果作为事实源转给 `amazon-ops-v4` 的 S09，不要在诊断阶段写文案。

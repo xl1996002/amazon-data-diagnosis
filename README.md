@@ -1,6 +1,6 @@
 # amazon-data-diagnosis
 
-亚马逊数据诊断独立技能（V1.1 · 三层 + 两主轴）。给一个 Amazon 链接 / ASIN / 类目 / 关键词，按 Sorftime 十步协议取数，出 0.2 数据摘要、五维诊断、12 个月季节性系数；有多年数据时加做「今年 vs 前几年同期」增长对比；在售品可独立触发运营复盘（含 FBM 财务主轴）。
+亚马逊数据诊断独立技能（V1.2）。给一个 Amazon 链接、ASIN、类目或关键词，按 Sorftime 十步协议取数，默认生成单页 HTML 报告，包含 0.2 数据摘要、五维诊断、12 个月季节性系数和取数证据。有多年数据时加入今年与往年同期对比。在售品可独立触发运营复盘（含 FBM 财务主轴）。
 
 **只出诊断，不写 Listing、不做 A+、不做广告。** 页面撰写转 `amazon-ops-v4`。
 
@@ -8,7 +8,7 @@
 
 ## 📊 技能内容展示（HTML）
 
-一页看全：定位 / 三层架构 / 五条铁律 / 输出范围 / 五脚本自测 / 多年季节性 / 文件清单 / 实战验证 / 待处理。
+技能说明页汇总定位、三层架构、输出范围、脚本自测和季节性口径。每次现状诊断会另生成 `{主题}_数据诊断_{日期}.html`，可以离线用浏览器打开。
 
 - 在线预览：https://htmlpreview.github.io/?https://github.com/xl1996002/amazon-data-diagnosis/blob/main/SKILL_OVERVIEW.html
 - 源文件：SKILL_OVERVIEW.html（浅色主题，下载后浏览器直接打开）
@@ -32,9 +32,12 @@
 │   ├── seasonality_index.py       12 个月季节性系数（零依赖）
 │   ├── seasonality_multiyear.py   多年季节性 + 年度增长对比（零依赖）
 │   ├── check_diagnosis.py         现状诊断闸门（零依赖）
+│   ├── render_diagnosis_html.py   单页 HTML 诊断报告（零依赖）
 │   ├── finance_calc.py            每单净利 / 测款利润（零依赖）
 │   └── check_recap.py             运营复盘层闸门（零依赖）
 └── assets/
+    ├── diagnosis-report.html    HTML 报告模板
+    ├── selftest-diagnosis.md     HTML 自测用诊断正文
     ├── selftest-sorftime.json     系数脚本自测输入
     ├── selftest-multiyear.json    多年季节性自测输入
     ├── selftest-diagnosis.json    诊断闸门自测输入
@@ -53,6 +56,14 @@ python3 scripts/check_recap.py assets/selftest-recap.json
 ```
 
 期望：系数表 12 行峰值 1.0；多年脚本输出逐年覆盖 + 今年 vs 往年同期对比；诊断闸门与复盘闸门均 `RESULT: PASS (0 ERROR / 0 WARN)`；财务计算每单净利(海运) £25.64、净利率 46.6%。
+
+HTML 自测会在当前目录生成三份自测产物。打开 `selftest-diagnosis.html`，检查诊断正文、两类季节性分析与取数证据。
+
+```bash
+python3 scripts/seasonality_index.py --input assets/selftest-sorftime.json --months 12 --output selftest-seasonality.md
+python3 scripts/seasonality_multiyear.py --input assets/selftest-multiyear.json --output selftest-multiyear.md
+python3 scripts/render_diagnosis_html.py --diagnosis assets/selftest-diagnosis.json --report assets/selftest-diagnosis.md --seasonality selftest-seasonality.md --multiyear selftest-multiyear.md --output selftest-diagnosis.html
+```
 
 ## 三层架构
 
