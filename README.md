@@ -6,6 +6,13 @@
 
 > ⚠️ 本仓库含内部运营口径（FBM 成本链、失真字段禁用表等），请保持 Private。
 
+## 📊 技能内容展示（HTML）
+
+一页看全：定位 / 三层架构 / 五条铁律 / 输出范围 / 五脚本自测 / 多年季节性 / 文件清单 / 实战验证 / 待处理。
+
+- 在线预览：https://htmlpreview.github.io/?https://github.com/xl1996002/amazon-data-diagnosis/blob/main/SKILL_OVERVIEW.html
+- 源文件：SKILL_OVERVIEW.html（浅色主题，下载后浏览器直接打开）
+
 ## 安装
 
 把本目录复制到技能目录即可（`%USERPROFILE%\.workbuddy\skills\amazon-data-diagnosis\`），零第三方依赖，只用 Python 标准库。
@@ -15,6 +22,7 @@
 ```
 ├── SKILL.md                       入口：五步主流程 + 第 6 步复盘 + 五条铁律
 ├── INSTALL.md                     安装与自测说明
+├── SKILL_OVERVIEW.html            技能内容展示看板（浅色，一页看全）
 ├── references/
 │   ├── 01-sorftime-10steps.md     十步取数协议 + 0.2 摘要格式
 │   ├── 02-field-notes.md          Sorftime 实测坑总表
