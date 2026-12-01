@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>amazon-data-diagnosis 技能内容展示 · 2026-12-01</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --ink:#1f2937; --sub:#5b6472; --line:#e5e9f0;
+    --blue:#2563eb; --blue-bg:#eff6ff; --teal:#0f766e; --teal-bg:#ecfdf5;
+    --amber:#b45309; --amber-bg:#fffbeb; --red:#b91c1c; --red-bg:#fef2f2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.65}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 22px 60px}
+  header{background:linear-gradient(135deg,#ffffff,#f0f5ff);border:1px solid var(--line);
+    border-radius:14px;padding:26px 28px;margin-bottom:18px}
+  h1{margin:0 0 6px;font-size:24px;letter-spacing:.3px}
+  .meta{color:var(--sub);font-size:13px}
+  .meta a{color:var(--blue);text-decoration:none}
+  nav{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);
+    border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin-bottom:18px;
+    display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+  nav a{color:var(--sub);text-decoration:none}
+  nav a:hover{color:var(--blue)}
+  .concl{background:var(--blue-bg);border:1px solid #bfdbfe;border-left:5px solid var(--blue);
+    border-radius:12px;padding:18px 22px;margin-bottom:18px}
+  .concl h2{margin:0 0 8px;font-size:17px;color:#1e40af}
+  .concl ul{margin:6px 0 0;padding-left:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:20px 22px;margin-bottom:16px}
+  .card h2{margin:0 0 14px;font-size:17px;display:flex;align-items:center;gap:9px}
+  .bar{display:inline-block;width:4px;height:17px;border-radius:2px;background:var(--blue)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f8fafc;font-weight:600;color:#334155}
+  td code,.inline{background:#f1f5f9;border-radius:4px;padding:1px 5px;font-size:12px;
+    font-family:ui-monospace,Consolas,monospace;color:#0f172a}
+  .ok{color:var(--teal);font-weight:600}
+  .warn{color:var(--amber);font-weight:600}
+  .pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600}
+  .pill.yes{background:var(--teal-bg);color:var(--teal)}
+  .pill.p1{background:var(--amber-bg);color:var(--amber)}
+  .note{background:var(--amber-bg);border:1px solid #fde68a;border-radius:9px;
+    padding:11px 14px;margin-top:12px;font-size:13px;color:#78350f}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .tile{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+  .tile b{display:block;font-size:13px;margin-bottom:4px}
+  .tile span{font-size:13px;color:var(--sub)}
+  .foot{color:var(--sub);font-size:12px;text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>amazon-data-diagnosis · 技能内容展示</h1>
+  <div class="meta">版本 V1.1（三层 + 两主轴） · 2026-12-01 · 浅色看板 ·
+    独立仓库 <a href="https://github.com/xl1996002/amazon-data-diagnosis" target="_blank">xl1996002/amazon-data-diagnosis</a></div>
+</header>
+
+<nav>
+  <a href="#s1">一、定位</a>
+  <a href="#s2">二、三层架构</a>
+  <a href="#s3">三、五条铁律</a>
+  <a href="#s4">四、输出范围</a>
+  <a href="#s5">五、脚本与自测</a>
+  <a href="#s6">六、多年季节性</a>
+  <a href="#s7">七、文件清单</a>
+  <a href="#s8">八、实战验证</a>
+  <a href="#s9">九、待处理</a>
+</nav>
+
+<div class="concl">
+  <h2>结论先行</h2>
+  <ul>
+    <li>技能已定版 <b>V1.1</b>，核心是「只出诊断、不写文案、不做广告」，与 <code>amazon-ops-v4</code> 分工明确。</li>
+    <li>能力由两层扩为三层：①立项闸门（P1 未落地）②现状诊断（默认）③运营复盘（独立触发）；新增财务主轴（FBM 全口径）。</li>
+    <li>季节性从 12 个月扩到「多年同期对比」：<code>keyword_trend</code> 实测可取约 68 个月（2021-03 起），今年 vs 往年同期增长比例由脚本复算。</li>
+    <li>16 个技能文件 + README + 本展示页已推入独立仓库并逐字节核对通过。<span class="warn">仓库当前为 Public，含内部运营口径，需手动改 Private。</span></li>
+  </ul>
+</div>
+
+<div class="card" id="s1">
+  <h2><span class="bar"></span>一、定位：什么时候用 / 什么时候别用</h2>
+  <div class="grid">
+    <div class="tile"><b>✅ 用</b><span>ASIN / 类目 / 关键词看市场与竞争数据 · 只出诊断不出文案 · 判断旺淡季与排期 · 在售品周/月运营复盘（独立触发）</span></div>
+    <div class="tile"><b>⛔ 别用</b><span>写 Listing / 五点 / 主附图 / A+ → 转 amazon-ops-v4 · 单点数据查询 → 直接调 Sorftime · 纯财务损益不结合市场 → 直接用 finance_calc.py</span></div>
+  </div>
+  <div class="note">输入：商品链接 / ASIN / 类目节点 / 关键词；站点按链接域名识别（UK→Sorftime GB），裸 ASIN 需指定站点。诊断 JSON 根级记 <code>site</code>，evidence 逐条挂工具名 + 参数 + 站点 + 取数日期。</div>
+</div>
+
+<div class="card" id="s2">
+  <h2><span class="bar"></span>二、三层架构 + 两主轴</h2>
+  <table>
+    <tr><th>层</th><th>触发</th><th>状态</th><th>产出</th></tr>
+    <tr><td>① 立项闸门</td><td>新 SPU / 测款立项前</td><td><span class="pill p1">P1 未落地</span></td><td>GO / NO-GO + 风险清单（11 维降级、Top100 分位阈值）</td></tr>
+    <tr><td>② 现状诊断</td><td>任一 ASIN 按需</td><td><span class="pill yes">默认五步</span></td><td>0.2 数据摘要 + 五维诊断 + 季节性 + 校验报告</td></tr>
+    <tr><td>③ 运营复盘</td><td>在售品周/月</td><td><span class="pill yes">独立触发</span></td><td>月度快照 + 环比同比 + 每单净利</td></tr>
+  </table>
+  <div class="note"><b>两主轴</b>：现状主轴（十步取数 → 0.2 摘要 → 五维 → 季节性，横轴）+ 财务主轴（售价 → 逐项成本 → 每单净利 → 测款利润，纵轴）。三点已拍板：复盘独立触发 · 财务成本链手工填 · 分位基准取 Top100。</div>
+</div>
+
+<div class="card" id="s3">
+  <h2><span class="bar"></span>三、五条铁律（违反即返工）</h2>
+  <table>
+    <tr><th>#</th><th>铁律</th><th>要点</th></tr>
+    <tr><td>1</td><td>准确性第一</td><td>不确定显式标「待确认 / 未验证」，禁止猜测填空；每个数字带出处</td></tr>
+    <tr><td>2</td><td>自动取数只走 Sorftime MCP</td><td>禁 SellerSprite 的 SPR / $ 价格带 / FBA 费用 / MCP Key 混入</td></tr>
+    <tr><td>3</td><td>季节性不进文案</td><td>系数只用于淡旺季判断与排期，Listing 数字只来自产品资料或 Sorftime 实测</td></tr>
+    <tr><td>4</td><td>系数脚本复算</td><td>用 seasonality_index.py，禁用 category_report 销量预测涨幅反推</td></tr>
+    <tr><td>5</td><td>财务成本链手工填</td><td>成本项拿不到写「待确认」；禁 profit_rate（成本按 0）/ price=0.0 反推</td></tr>
+  </table>
+</div>
+
+<div class="card" id="s4">
+  <h2><span class="bar"></span>四、输出范围与目录</h2>
+  <table>
+    <tr><th>内容</th><th>默认</th><th>文件</th></tr>
+    <tr><td>Sorftime 数据摘要（0.2 固定格式）+ 五维诊断</td><td><span class="ok">✅</span></td><td><code>{主题}_数据诊断_{日期}.md</code></td></tr>
+    <tr><td>12 个月季节性系数表</td><td><span class="ok">✅</span></td><td><code>{主题}_季节性系数_{日期}.md</code></td></tr>
+    <tr><td>多年季节性与年度增长对比</td><td>有多年数据时</td><td><code>{主题}_多年季节性_{日期}.md</code></td></tr>
+    <tr><td>结构化诊断数据（闸门输入）</td><td><span class="ok">✅</span></td><td><code>{主题}_数据诊断_{日期}.json</code></td></tr>
+    <tr><td>校验报告</td><td><span class="ok">✅</span></td><td><code>{主题}_校验报告_{日期}.json</code></td></tr>
+    <tr><td>运营复盘快照 + 每单净利（③层）</td><td>触发才出</td><td><code>{主题}_复盘_{日期}.md / .json</code></td></tr>
+  </table>
+  <div class="note">目录 <code>诊断_{主题}/{站点}/</code>；复盘快照 <code>recap/{YYYYMM}.json</code>，历史滚入 <code>recap_history.json</code>。命名 <code>{主题}_{中文定义}_{YYYYMMDD}.{ext}</code>，文件名不带站点。</div>
+</div>
+
+<div class="card" id="s5">
+  <h2><span class="bar"></span>五、五条脚本与自测结果</h2>
+  <table>
+    <tr><th>脚本</th><th>作用</th><th>自测结果（2026-12-01 实跑）</th></tr>
+    <tr><td><code>seasonality_index.py</code></td><td>最近 12 个完整月系数</td><td class="ok">12 行、峰值 1.0，1 位小数</td></tr>
+    <tr><td><code>seasonality_multiyear.py</code></td><td>多年覆盖 + 同期增长对比 + 多年系数</td><td class="ok">逐年覆盖、今年 vs 往年同期窗口 1–6（自测数据）</td></tr>
+    <tr><td><code>check_diagnosis.py</code></td><td>现状诊断闸门</td><td class="ok">RESULT: PASS (0 ERROR / 0 WARN)</td></tr>
+    <tr><td><code>finance_calc.py</code></td><td>每单净利 / 测款利润（海运 / 空运）</td><td class="ok">海运净利 £25.64、净利率 46.6%</td></tr>
+    <tr><td><code>check_recap.py</code></td><td>运营复盘层闸门</td><td class="ok">RESULT: PASS (0 ERROR / 0 WARN)</td></tr>
+  </table>
+  <div class="note">两条闸门均「键值都扫」——禁用字段（<code>profit_rate</code> 等）作为 JSON 键名也能拦截。成本项缺失时 finance_calc 输出「待确认」，不强行给数。</div>
+</div>
+
+<div class="card" id="s6">
+  <h2><span class="bar"></span>六、多年季节性：口径与实测反例</h2>
+  <table>
+    <tr><th>口径</th><th>规则</th></tr>
+    <tr><td>数据可得性</td><td><code>keyword_trend(type=2)</code> 实测返回 2021-03 至当前月约 68 个月，绝对月搜索量可直接跨年比（不同于 Google Trends 0–100 相对指数）</td></tr>
+    <tr><td>同期对比</td><td>最新年不完整（如 2026 仅 1–10 月），只用今年实际覆盖月份逐年比，不拿全年比半年</td></tr>
+    <tr><td>不补造</td><td>首年常从 3 月起（如 2021），只算实际月份并在报告标注覆盖月数</td></tr>
+    <tr><td>多年系数</td><td>完整 12 个月年份同月取均值再除峰值；单年 12 月系数保留，两者并存不覆盖</td></tr>
+  </table>
+  <div class="note"><b>反例（B0CHML29YG · recurve bow）</b>：单看 12 个月 −20.77% 会判「缩量」；多年同期口径今年 vs 2025 是 <b>+1.2%（企稳）</b>、vs 2021 是 <b>−31.4%（长期缩量）</b>。两个结论都对但时间尺度不同，报告必须同时给。泛词 bow and arrow +13.4%、archery set +11.3%（vs 2025 同期）。</div>
+</div>
+
+<div class="card" id="s7">
+  <h2><span class="bar"></span>七、GitHub 文件清单（16 + README + 本展示页）</h2>
+  <table>
+    <tr><th>目录</th><th>文件</th></tr>
+    <tr><td>根目录</td><td><code>SKILL.md</code>（入口，V1.1）· <code>INSTALL.md</code>（安装与自测）· <code>README.md</code>（仓库说明）· <code>SKILL_OVERVIEW.html</code>（本展示页）</td></tr>
+    <tr><td>scripts/（5）</td><td><code>seasonality_index.py</code> · <code>seasonality_multiyear.py</code> · <code>check_diagnosis.py</code> · <code>finance_calc.py</code> · <code>check_recap.py</code></td></tr>
+    <tr><td>references/（4）</td><td><code>01-sorftime-10steps.md</code> · <code>02-field-notes.md</code> · <code>03-recap-fields.md</code> · <code>04-finance-model.md</code></td></tr>
+    <tr><td>assets/（5）</td><td><code>selftest-sorftime.json</code> · <code>selftest-multiyear.json</code> · <code>selftest-diagnosis.json</code> · <code>selftest-finance.json</code> · <code>selftest-recap.json</code></td></tr>
+  </table>
+  <div class="note">16 个文件逐字节比对通过（含 02-field-notes.md 的 CRLF 换行），<code>check_diagnosis.py.bak_20261201</code> 未入库。零第三方依赖，仅 Python 标准库。</div>
+</div>
+
+<div class="card" id="s8">
+  <h2><span class="bar"></span>八、实战验证：B0CHML29YG（GB）</h2>
+  <table>
+    <tr><th>维度</th><th>实测结论</th></tr>
+    <tr><td>现状诊断</td><td>反曲弓 Rank 1、月销 343、品牌份额 10.03%（第 2）；退货 1.54%、均分 3.82、AMZ 0%、FBM 销量 21.77%。<code>check_diagnosis.py</code> PASS (0/0)</td></tr>
+    <tr><td>运营复盘（③层）</td><td>结论「维持 + 优化页面资产」，财务成本链待确认（用户未给，按铁律留空）；<code>check_recap.py</code> PASS (0/0)</td></tr>
+    <tr><td>多年季节性</td><td>修订单年「全面下滑」误判：本体词企稳、泛词增长，本 ASIN 在 bow and arrow P1-1 / archery set P1-7 自然位是机会</td></tr>
+  </table>
+  <div class="note">三组产物：现状诊断（12-01）· 运营复盘首期基线（<code>recap/202612.json</code>）· 多年季节性看板 + 68 个月原始序列。下一期 202701 起自动算环比同比。</div>
+</div>
+
+<div class="card" id="s9">
+  <h2><span class="bar"></span>九、待处理事项</h2>
+  <table>
+    <tr><th>事项</th><th>说明</th></tr>
+    <tr><td class="warn">仓库改 Private</td><td>独立仓库默认 Public，含内部运营口径。需到 Settings → Danger Zone 手动改为 Private</td></tr>
+    <tr><td>旧位置保留待清理</td><td><code>amazon-operations-playbook/amazon-data-diagnosis/</code> 旧副本未删，确认新版无误后再决定清除</td></tr>
+    <tr><td>P1 立项闸门</td><td><code>market_gate.py</code> + <code>references/05-market-gate.md</code>（11 维降级 + Top100 分位阈值），按路线挂上</td></tr>
+    <tr><td>财务闭合</td><td>填 <code>GB/_工作脚本/finance_input.json</code> 成本项后重跑，才能真判「维持还是放大」</td></tr>
+  </table>
+</div>
+
+<div class="foot">本看板为技能内容集中展示，数据来自本地技能文件与 2026-12-01 实测结果；已同步至 GitHub 仓库根目录 <code>SKILL_OVERVIEW.html</code>。</div>
+
+</div>
+</body>
+</html>
