@@ -1,0 +1,41 @@
+{
+  "asin": "B0CHML29YG",
+  "site": "GB",
+  "snapshot": "202611",
+  "market": {
+    "main_keyword": "recurve bow",
+    "main_kw_search_volume": 7291,
+    "category_top100_sales": null,
+    "category_avg_price": 38.2,
+    "category_return_rate": 0.0154,
+    "top3_concentration": 0.3728,
+    "amazon_share": 0.0,
+    "new_products_6m": 14
+  },
+  "self": {
+    "price": 54.99,
+    "rating": 4.5,
+    "review_count": 120,
+    "traffic_terms_30d": 6,
+    "variation_count": 0
+  },
+  "finance": {
+    "sale_price": 54.99,
+    "commission_rate": 0.15,
+    "product_cost": 12.0,
+    "freight": 1.8,
+    "freight_air": 4.5,
+    "last_mile": 3.5,
+    "storage": 0.6,
+    "ad_cost": 2.0,
+    "tax": 1.2,
+    "net_per_unit": 25.64,
+    "net_margin": 46.6,
+    "test_sale_profit": 25.64
+  },
+  "evidence": [
+    {"tool": "keyword_detail", "params": {"keyword": "recurve bow"}, "site": "GB", "date": "2026-12-01"},
+    {"tool": "category_report", "params": {"node_id": "453464031"}, "site": "GB", "date": "2026-12-01"},
+    {"source": "user_manual", "site": "GB", "date": "2026-12-01"}
+  ]
+}

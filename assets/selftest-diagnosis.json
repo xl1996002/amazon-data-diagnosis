@@ -1,0 +1,26 @@
+{
+  "topic": "darts mat",
+  "site": "GB",
+  "date": "2026-12-01",
+  "evidence": [
+    {"tool": "keyword_detail", "params": "keyword=darts mat; keyword_support_site=GB", "site": "GB", "date": "2026-12-01"},
+    {"tool": "keyword_trend", "params": "keyword=darts mat; type=2", "site": "GB", "date": "2026-12-01"},
+    {"tool": "category_report", "params": "node_id=14520185031; query_start=2026-10-26", "site": "GB", "date": "2026-12-01"},
+    {"tool": "product_traffic_terms", "params": "asin=B0HGXJ4G6B; page=1", "site": "GB", "date": "2026-12-01"},
+    {"tool": "product_customers_say", "params": "asin=B0HGXJ4G6B", "site": "GB", "date": "2026-12-01"}
+  ],
+  "five_dimensions": [
+    {"name": "市场结构", "conclusion": "飞镖垫类目 Top3 集中度仅 21.21%，格局分散", "number": "21.21%", "action": "新品可从小词切入，不必正面抢头部"},
+    {"name": "需求与词", "conclusion": "主词 darts mat 月搜索 16824，12-1 月为旺季", "number": "16824", "action": "旺季排期前 60 天备货"},
+    {"name": "竞争位", "conclusion": "本 ASIN 在多个核心词自然位 Page1 Pos1", "number": "Page1 Pos1", "action": "守住自然位，优先补属性表"},
+    {"name": "页面资产", "conclusion": "本 ASIN 评论 337 条、4.4 星，A+ 已启用", "number": "337", "action": "用 A+ 六模块补齐场景信息"},
+    {"name": "商业可行性", "conclusion": "售价 14.99 英镑、CPC 0.71 英镑，需看转化率支撑", "number": "14.99", "action": "核算售价与 CPC 三角后再定投放"}
+  ],
+  "seasonality": {
+    "source": "seasonality_index.py",
+    "method": "coef = month_value / window_peak, round to 1 decimal (ROUND_HALF_UP)",
+    "months": 12,
+    "in_listing": false,
+    "coefficients": {"202512": 1.0, "202601": 0.9, "202602": 0.5, "202611": 0.7}
+  }
+}

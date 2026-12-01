@@ -1,0 +1,12 @@
+{
+  "currency": "GBP",
+  "sale_price": 54.99,
+  "commission_rate": 0.15,
+  "product_cost": 12.0,
+  "freight_sea": 1.8,
+  "freight_air": 4.5,
+  "last_mile": 3.5,
+  "storage": 0.6,
+  "ad_cost": 2.0,
+  "tax": 1.2
+}
